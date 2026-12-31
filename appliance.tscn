@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bql6pam2c07cu"]
+
+[ext_resource type="Script" uid="uid://gw1hxkolkp6c" path="res://appliance.gd" id="1_appliance"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_appliance"]
+size = Vector2(64, 64)
+
+[node name="Appliance" type="Area2D" unique_id=1251515471]
+script = ExtResource("1_appliance")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=161048648]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1982531839]
+shape = SubResource("RectangleShape2D_appliance")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
