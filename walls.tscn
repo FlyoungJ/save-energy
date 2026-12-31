@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://wall.gd" id="1_wall"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(200, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_center"]
+size = Vector2(304, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_divider"]
+size = Vector2(8, 172)
+
+[node name="Walls" type="StaticBody2D"]
+
+[node name="TopLeft" type="CollisionShape2D" parent="."]
+position = Vector2(100, 176)
+shape = SubResource("RectangleShape2D_side")
+script = ExtResource("1_wall")
+
+[node name="TopCenter" type="CollisionShape2D" parent="."]
+position = Vector2(480, 176)
+shape = SubResource("RectangleShape2D_center")
+script = ExtResource("1_wall")
+
+[node name="TopRight" type="CollisionShape2D" parent="."]
+position = Vector2(860, 176)
+shape = SubResource("RectangleShape2D_side")
+script = ExtResource("1_wall")
+
+[node name="TopDivider" type="CollisionShape2D" parent="."]
+position = Vector2(480, 86)
+shape = SubResource("RectangleShape2D_divider")
+script = ExtResource("1_wall")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="."]
+position = Vector2(100, 364)
+shape = SubResource("RectangleShape2D_side")
+script = ExtResource("1_wall")
+
+[node name="BottomCenter" type="CollisionShape2D" parent="."]
+position = Vector2(480, 364)
+shape = SubResource("RectangleShape2D_center")
+script = ExtResource("1_wall")
+
+[node name="BottomRight" type="CollisionShape2D" parent="."]
+position = Vector2(860, 364)
+shape = SubResource("RectangleShape2D_side")
+script = ExtResource("1_wall")
+
+[node name="BottomDivider" type="CollisionShape2D" parent="."]
+position = Vector2(480, 454)
+shape = SubResource("RectangleShape2D_divider")
+script = ExtResource("1_wall")

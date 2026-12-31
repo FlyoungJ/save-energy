@@ -1,12 +1,53 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dqe1qg22warn3"]
 
 [ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://appliance.tscn" id="2_appliance"]
+[ext_resource type="PackedScene" uid="uid://bql6pam2c07cu" path="res://appliance.tscn" id="2_appliance"]
+[ext_resource type="PackedScene" path="res://walls.tscn" id="3_walls"]
 
-[node name="Main" type="Node2D"]
+[sub_resource type="LabelSettings" id="LabelSettings_room"]
+font_size = 22
+font_color = Color(0.56, 0.65, 0.75, 1)
 
-[node name="Appliance" parent="." instance=ExtResource("2_appliance")]
-position = Vector2(720, 270)
+[node name="Main" type="Node2D" unique_id=911882512]
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Walls" parent="." unique_id=2146078939 instance=ExtResource("3_walls")]
+
+[node name="RoomNumbers" type="Node2D" parent="." unique_id=307266549]
+
+[node name="Room1" type="Label" parent="RoomNumbers" unique_id=98928222]
+offset_left = 251.0
+offset_top = 187.0
+offset_right = 264.0
+offset_bottom = 218.0
+text = "1"
+label_settings = SubResource("LabelSettings_room")
+
+[node name="Room2" type="Label" parent="RoomNumbers" unique_id=624299417]
+offset_left = 693.0
+offset_top = 190.0
+offset_right = 706.0
+offset_bottom = 221.0
+text = "2"
+label_settings = SubResource("LabelSettings_room")
+
+[node name="Room3" type="Label" parent="RoomNumbers" unique_id=853548621]
+offset_left = 255.0
+offset_top = 327.0
+offset_right = 268.0
+offset_bottom = 358.0
+text = "3"
+label_settings = SubResource("LabelSettings_room")
+
+[node name="Room4" type="Label" parent="RoomNumbers" unique_id=290185320]
+offset_left = 691.0
+offset_top = 324.0
+offset_right = 704.0
+offset_bottom = 355.0
+text = "4"
+label_settings = SubResource("LabelSettings_room")
+
+[node name="Appliance" parent="." unique_id=1382945097 instance=ExtResource("2_appliance")]
+position = Vector2(720, 86)
+
+[node name="Player" parent="." unique_id=2083526694 instance=ExtResource("1_player")]
 position = Vector2(240, 270)
