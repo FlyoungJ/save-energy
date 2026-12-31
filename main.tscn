@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://bql6pam2c07cu" path="res://appliance.tscn" id="2_appliance"]
 [ext_resource type="PackedScene" path="res://walls.tscn" id="3_walls"]
+[ext_resource type="Script" uid="uid://bc57xodrkkdgf" path="res://main.gd" id="4_main"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_room"]
 font_size = 22
 font_color = Color(0.56, 0.65, 0.75, 1)
 
 [node name="Main" type="Node2D" unique_id=911882512]
+script = ExtResource("4_main")
 
 [node name="Walls" parent="." unique_id=2146078939 instance=ExtResource("3_walls")]
 
@@ -46,8 +48,34 @@ offset_bottom = 355.0
 text = "4"
 label_settings = SubResource("LabelSettings_room")
 
+[node name="ApplianceSpawns" type="Node2D" parent="." unique_id=1075299107]
+
+[node name="Room1TopLeft" type="Marker2D" parent="ApplianceSpawns" unique_id=30903962]
+position = Vector2(40, 40)
+
+[node name="Room1BottomRight" type="Marker2D" parent="ApplianceSpawns" unique_id=406643003]
+position = Vector2(436, 132)
+
+[node name="Room2TopLeft" type="Marker2D" parent="ApplianceSpawns" unique_id=63887760]
+position = Vector2(524, 40)
+
+[node name="Room2TopRight" type="Marker2D" parent="ApplianceSpawns" unique_id=262560643]
+position = Vector2(920, 40)
+
+[node name="Room3TopLeft" type="Marker2D" parent="ApplianceSpawns" unique_id=1335189894]
+position = Vector2(40, 408)
+
+[node name="Room3BottomRight" type="Marker2D" parent="ApplianceSpawns" unique_id=1176472429]
+position = Vector2(436, 500)
+
+[node name="Room4TopLeft" type="Marker2D" parent="ApplianceSpawns" unique_id=302733828]
+position = Vector2(524, 408)
+
+[node name="Room4BottomRight" type="Marker2D" parent="ApplianceSpawns" unique_id=1481992220]
+position = Vector2(920, 500)
+
 [node name="Appliance" parent="." unique_id=1382945097 instance=ExtResource("2_appliance")]
-position = Vector2(720, 86)
+position = Vector2(920, 40)
 
 [node name="Player" parent="." unique_id=2083526694 instance=ExtResource("1_player")]
-position = Vector2(240, 270)
+position = Vector2(76, 292)
