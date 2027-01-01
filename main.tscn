@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bql6pam2c07cu" path="res://appliance.tscn" id="2_appliance"]
 [ext_resource type="PackedScene" path="res://walls.tscn" id="3_walls"]
 [ext_resource type="Script" uid="uid://bc57xodrkkdgf" path="res://main.gd" id="4_main"]
+[ext_resource type="PackedScene" path="res://screen.tscn" id="5_screen"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_room"]
 font_size = 22
@@ -30,6 +31,8 @@ corner_radius_bottom_left = 4
 
 [node name="Main" type="Node2D" unique_id=911882512]
 script = ExtResource("4_main")
+pixels_per_percent = 20.0
+recharge_percent = 10.0
 
 [node name="Walls" parent="." unique_id=2146078939 instance=ExtResource("3_walls")]
 
@@ -120,5 +123,7 @@ step = 0.0
 value = 100.0
 show_percentage = false
 
-[connection signal="turned_off" from="Appliance" to="." method="_on_appliance_turned_off"]
+[node name="Screen" parent="." unique_id=1721168817 instance=ExtResource("5_screen")]
+visible = false
+
 [connection signal="moved" from="Player" to="." method="_on_player_moved"]

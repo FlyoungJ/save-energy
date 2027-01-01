@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_appliance"]
 size = Vector2(64, 64)
 
-[node name="Appliance" type="Area2D" unique_id=1251515471]
+[node name="Appliance" type="Area2D" unique_id=1251515471 groups=["appliances"]]
 script = ExtResource("1_appliance")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=161048648]

@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screen.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://assets/robot.png" id="2_robot"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_start"]
+bg_color = Color(0.69, 0.94, 0.37, 1)
+border_width_bottom = 5
+border_color = Color(0.36, 0.65, 0.23, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+bg_color = Color(0.79, 1, 0.48, 1)
+border_width_bottom = 5
+border_color = Color(0.45, 0.75, 0.27, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pressed"]
+bg_color = Color(0.58, 0.82, 0.3, 1)
+border_width_top = 4
+border_color = Color(0.1, 0.14, 0.2, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="Screen" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_screen")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.13, 0.19, 1)
+
+[node name="Circuit" type="Node2D" parent="."]
+position = Vector2(480, 151)
+
+[node name="LeftTrace" type="Line2D" parent="Circuit"]
+points = PackedVector2Array(-480, 60, -334, 60, -274, 0, -104, 0)
+width = 3.0
+default_color = Color(0.18, 0.4, 0.47, 1)
+
+[node name="RightTrace" type="Line2D" parent="Circuit"]
+points = PackedVector2Array(480, 60, 334, 60, 274, 0, 104, 0)
+width = 3.0
+default_color = Color(0.18, 0.4, 0.47, 1)
+
+[node name="LeftBranch" type="Line2D" parent="Circuit"]
+points = PackedVector2Array(-480, 31, -345, 31, -285, -29, -217, -29)
+width = 3.0
+default_color = Color(0.15, 0.26, 0.34, 1)
+
+[node name="RightBranch" type="Line2D" parent="Circuit"]
+points = PackedVector2Array(480, 31, 345, 31, 285, -29, 217, -29)
+width = 3.0
+default_color = Color(0.15, 0.26, 0.34, 1)
+
+[node name="LeftContact" type="Polygon2D" parent="Circuit"]
+position = Vector2(-104, 0)
+color = Color(0.22, 0.88, 0.92, 1)
+polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+
+[node name="RightContact" type="Polygon2D" parent="Circuit"]
+position = Vector2(104, 0)
+color = Color(0.22, 0.88, 0.92, 1)
+polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+
+[node name="Robot" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(480, 151)
+scale = Vector2(0.092, 0.092)
+texture = ExtResource("2_robot")
+
+[node name="Title" type="Label" parent="."]
+offset_top = 218.0
+offset_right = 960.0
+offset_bottom = 318.0
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+theme_override_colors/font_outline_color = Color(1, 0.98, 0.93, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 62
+text = "Save Energy"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="."]
+offset_left = 372.0
+offset_top = 350.0
+offset_right = 588.0
+offset_bottom = 414.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.06, 0.13, 0.16, 1)
+theme_override_colors/font_hover_color = Color(0.06, 0.13, 0.16, 1)
+theme_override_colors/font_pressed_color = Color(0.06, 0.13, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.06, 0.13, 0.16, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBox_start")
+theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/pressed = SubResource("StyleBox_pressed")
+text = "Start"
+
+[node name="Score" type="Label" parent="."]
+visible = false
+offset_top = 330.0
+offset_right = 960.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0.91, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Score: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
