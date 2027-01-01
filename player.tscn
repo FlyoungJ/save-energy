@@ -6,6 +6,18 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(58, 66)
 
+[sub_resource type="Gradient" id="Gradient_vision"]
+offsets = PackedFloat32Array(0.82, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vision"]
+gradient = SubResource("Gradient_vision")
+width = 384
+height = 384
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Player" type="CharacterBody2D"]
 motion_mode = 1
 script = ExtResource("1_player")
@@ -17,3 +29,7 @@ texture = ExtResource("2_robot")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_player")
+
+[node name="Vision" type="PointLight2D" parent="."]
+visible = false
+texture = SubResource("GradientTexture2D_vision")

@@ -31,8 +31,18 @@ corner_radius_bottom_left = 4
 
 [node name="Main" type="Node2D" unique_id=911882512]
 script = ExtResource("4_main")
-pixels_per_percent = 20.0
-recharge_percent = 10.0
+pixels_per_percent = 30.0
+recharge_percent = 15.0
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1261737945]
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.11, 0.15, 0.21, 1)
+
+[node name="Night" type="CanvasModulate" parent="." unique_id=1345261134]
+visible = false
+color = Color(0, 0, 0, 1)
 
 [node name="Walls" parent="." unique_id=2146078939 instance=ExtResource("3_walls")]
 
@@ -98,6 +108,12 @@ position = Vector2(920, 500)
 
 [node name="Appliance" parent="." unique_id=1382945097 instance=ExtResource("2_appliance")]
 position = Vector2(920, 40)
+
+[node name="Appliance2" parent="." unique_id=2113209493 instance=ExtResource("2_appliance")]
+position = Vector2(436, 132)
+
+[node name="Appliance3" parent="." unique_id=2128070144 instance=ExtResource("2_appliance")]
+position = Vector2(40, 408)
 
 [node name="Player" parent="." unique_id=2083526694 instance=ExtResource("1_player")]
 position = Vector2(76, 292)

@@ -2,6 +2,7 @@ extends Node2D
 
 @export_range(1, 500, 1, "or_greater") var pixels_per_percent := 60.0
 @export_range(0, 100, 1) var recharge_percent := 20.0
+@export_range(64, 540, 1, "or_greater") var vision_radius := 192.0
 
 var battery := 100.0
 var playing := false
@@ -20,14 +21,20 @@ func start_game() -> void:
 	$HUD.show()
 	$HUD/BatteryBar.value = battery
 
-	# Choose one of the eight markers when the scene starts.
-	var spawn_point: Marker2D = $ApplianceSpawns.get_children().pick_random()
-	$Appliance.global_position = spawn_point.global_position
+	# The light follows the player. The HUD is on a separate canvas.
+	$Night.show()
+	var light: PointLight2D = $Player/Vision
+	light.texture_scale = 2.0 * vision_radius / light.texture.get_width()
+	light.show()
 
+	# Shuffle once, then remove each marker as it is used.
+	var spawn_points := $ApplianceSpawns.get_children()
+	spawn_points.shuffle()
 	for appliance in get_tree().get_nodes_in_group("appliances"):
-		if appliance.is_on:
-			appliances_left += 1
-			appliance.turned_off.connect(_on_appliance_turned_off)
+		var spawn_point: Marker2D = spawn_points.pop_back()
+		appliance.global_position = spawn_point.global_position
+		appliances_left += 1
+		appliance.turned_off.connect(_on_appliance_turned_off)
 
 	playing = true
 	$Player.set_physics_process(true)
